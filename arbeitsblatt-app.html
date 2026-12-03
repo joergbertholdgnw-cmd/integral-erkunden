@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Integralrechnung – Einstieg</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: eine Lesespalte, feste Navigation oben, je Phase Applet und Aufgaben untereinander; Lehrkraft-Teil per Schalter. Farben wie das GNW-Arbeitsblatt. */
 :root{
@@ -47,7 +47,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.45}
 .eq{text-align:center;font-size:1.15rem;margin:8px 0}
 input.blank{width:9.5em;display:inline-block;padding:2px 6px;border:none;border-bottom:2px solid var(--navy);border-radius:0;background:transparent;text-align:center;font-family:var(--serif)}
 input.blank.right{border-bottom-color:var(--ok);color:var(--ok);font-weight:700}
-input.blank.wrong{border-bottom-color:var(--bad);color:var(--bad)}
+input.blank.wrong{border-bottom-color:var(--bad);color:var(--bad);border-bottom-style:dashed}
+.blankfb{margin-left:10px;font:600 .9rem var(--sans)}.blankfb:empty{display:none}
 button.btn{font:600 .9rem var(--sans);padding:6px 14px;border:1px solid var(--navy);background:var(--card);color:var(--navy);border-radius:4px;cursor:pointer}
 button.btn:hover{background:var(--navy);color:var(--bg)}
 .task{margin:16px 0}
@@ -138,7 +139,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
   </div>
 </header>
 <nav class="nav" aria-label="Abschnitte"><div class="in">
-  <a href="#gefaess">Start</a><a href="#einstieg">Einstieg</a><a href="#phase1">Phase 1</a><a href="#phase2">Phase 2</a><a href="#phase3">Phase 3</a><a href="#abschluss">Abschluss</a>
+  <a href="#gefaess">Start</a><a href="#einstieg">Aufgabe 1</a><a href="#phase1">Phase 1</a><a href="#phase2">Phase 2</a><a href="#phase3">Phase 3</a><a href="#abschluss">Abschluss</a>
   <a href="#lehrkraft" class="teacher" style="display:none" id="navT">Lehrkraft</a>
 </div></nav>
 
@@ -155,12 +156,13 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 <section id="gefaess">
 <h2>Start · Wie viel Wasser ist im Gefäß?</h2>
 <p>Aus einem Hahn läuft Wasser in ein Gefäß, mal schneller, mal langsamer. Du kennst nur die <b>Zuflussrate</b> f(t) in Litern pro Minute. Gesucht ist die <b>Füllmenge</b> F(t) in Litern nach t Minuten. Öffne dazu in der App den Reiter <a href="./#t1c" target="_blank" rel="noopener">„0 · Gefäß füllen“</a>. Lass den Haken bei „Füllmenge verdecken“ zunächst gesetzt.</p>
+<p style="font-size:.92rem"><i>Aufgabe 0 a entspricht App-Auftrag 1, Aufgabe 0 d entspricht App-Auftrag 5: Diese bearbeitest du nur hier. Zusätzlich in der App: Auftrag 2 (Graph vorhersagen), 3 (Anfangsfüllung), 4 (Zufluss und Abfluss) und 6 (Zuordnen).</i></p>
 <h3>Aufgabe 0 · Aus der Zuflussrate die Füllmenge bestimmen</h3>
 <div class="task" data-num>
   <div class="q"><b>a)</b><span>Wähle „Pumpe mit Pause“ und F(0) = 0. Bestimme nur mit dem Graphen von f, wie viel Wasser nach 3, nach 5 und nach 10 Minuten im Gefäß ist. Prüfe deine Werte, decke danach in der App die Füllmenge auf und vergleiche.</span></div>
   <div class="scroll"><table class="t">
     <tr><th>t in min</th><th>3</th><th>5</th><th>10</th></tr>
-    <tr><td>F(t) in Liter</td><td><input data-save="a0a1" aria-label="F(3)" data-name="F(3)" data-ans="9" data-wrong="3:Das ist die Zuflussrate f(3), nicht die Menge. Die Menge ist Rate mal Zeit."></td><td><input data-save="a0a2" aria-label="F(5)" data-name="F(5)" data-ans="9" data-wrong="15:Zwischen t = 3 und t = 5 ist f = 0. Fließt dann noch Wasser zu?|0:Das ist die Zuflussrate f(5). Gefragt ist, wie viel schon im Gefäß ist."></td><td><input data-save="a0a3" aria-label="F(10)" data-name="F(10)" data-ans="16.5" data-wrong="1.5:Das ist die Zuflussrate f(10), nicht die Menge.|7.5:Das ist nur der Zufluss von 5 bis 10. Was war vorher schon drin?"></td></tr>
+    <tr><td>F(t) in Liter</td><td><input data-save="a0a1" aria-label="F(3)" data-name="F(3)" data-ans="9" data-wrong="3:Das ist die Zuflussrate in den ersten 3 Minuten (3 L/min), nicht die Menge. Die Menge ist Rate mal Zeit."></td><td><input data-save="a0a2" aria-label="F(5)" data-name="F(5)" data-ans="9" data-wrong="15:Zwischen t = 3 und t = 5 ist f = 0. Fließt dann noch Wasser zu?|0:In der Pause fließt nichts zu, aber das Wasser aus den ersten 3 Minuten ist noch im Gefäß."></td><td><input data-save="a0a3" aria-label="F(10)" data-name="F(10)" data-ans="16.5" data-wrong="1.5:Das ist die Zuflussrate am Ende (1,5 L/min), nicht die Menge.|7.5:Das ist nur der Zufluss von 5 bis 10. Was war vorher schon drin?"></td></tr>
   </table></div>
   <p><button class="btn" type="button" data-numcheck>Prüfen</button></p><div class="numfb" role="status" style="font:.9rem var(--sans)"></div>
   <details class="tip"><summary>Tipp</summary><p>Teile die Zeit in Abschnitte, in denen f konstant ist. Für jeden Abschnitt rechnest du Rate mal Dauer, dann addierst du.</p></details>
@@ -186,7 +188,8 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 
 <!-- ============ EINSTIEG ============ -->
 <section id="einstieg">
-<h2>Einstieg · Wie weit fährt das Auto?</h2>
+<h2>Aufgabe 1 · Transfer: Wie weit fährt das Auto?</h2>
+<p><i>Dieselbe Idee wie beim Gefäß, nur mit anderem Bestand: Statt der Wassermenge geht es jetzt um den Weg, statt der Zuflussrate um die Geschwindigkeit.</i></p>
 <p>Ein Auto fährt 4 s lang mit der konstanten Geschwindigkeit 15 m/s. Dann gilt für den zurückgelegten Weg s = v · t = 15 m/s · 4 s = 60 m. Im v-t-Diagramm ist das genau der <b>Flächeninhalt des Rechtecks</b> unter dem Graphen.</p>
 <div class="box"><p><b>Leitidee (kennst du aus Aufgabe 0):</b> Die Geschwindigkeit ist eine <b>Änderungsrate</b> (Weg pro Zeit), der Weg ein <b>Bestand</b>. Die Fläche unter dem Graphen einer Änderungsrate gibt an, wie sich der Bestand insgesamt ändert. Diese Idee begleitet dich durch alle drei Phasen.</p></div>
 <p>Jetzt beschleunigt das Auto gleichmäßig. Seine Geschwindigkeit beträgt v(t) = 0,5·t + 2 (v in m/s, t in s) für 0 ≤ t ≤ 4.</p>
@@ -342,7 +345,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 <!-- ============ PHASE 2 ============ -->
 <section id="phase2">
 <h2>Phase 2 · Rückwärts ableiten</h2>
-<div class="box"><p><b>Warum rückwärts ableiten?</b> Im Auto-Beispiel kennst du die Geschwindigkeit v(t) und suchst den Weg s(t). Die Geschwindigkeit ist die Änderungsrate des Weges, also gilt v = s′. Gesucht ist demnach eine Funktion, deren Ableitung die gegebene Funktion ist.</p></div>
+<div class="box"><p><b>Warum rückwärts ableiten?</b> Beim Gefäß in Aufgabe 0 kanntest du die Zuflussrate f und hast die Füllmenge F gesucht. Die Zuflussrate ist die Änderungsrate der Füllmenge, also gilt F′ = f. Gesucht ist demnach eine Funktion, deren Ableitung die gegebene Funktion ist. Beim Auto ist es genauso: Die Geschwindigkeit ist die Ableitung des Weges, v = s′.</p></div>
 <p>Beim Ableiten machst du aus einer Funktion F die Steigungsfunktion f = F′. Jetzt gehst du den Weg zurück: Die Steigung ist gegeben, die Funktion wird gesucht.</p>
 
 <div class="applet" id="ap2">
@@ -380,16 +383,18 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 </div>
 
 <h3>Aufgabe 5 · Vermuten und überprüfen</h3>
-<p>Stelle zu jeder Funktion f eine Vermutung für eine Stammfunktion F auf und überprüfe sie durch Ableiten. Das Richtungsfeld im Werkzeug dient zur Kontrolle. Pflicht sind die ersten beiden Zeilen, sin(x) und 1/x sind eine ★ Herausforderung (Formelsammlung erlaubt). Beispiel: f(x) = 2x → F(x) = x², Probe: (x²)′ = 2x ✓.</p>
+<p>Stelle zu jeder Funktion f eine Vermutung für eine Stammfunktion F auf und überprüfe sie durch Ableiten. Das Richtungsfeld im Werkzeug dient zur Kontrolle. Pflicht sind die ersten vier Zeilen, sin(x) und 1/x sind eine ★ Herausforderung (Formelsammlung erlaubt). Beispiel: f(x) = 2x → F(x) = x², Probe: (x²)′ = 2x ✓.</p>
 <div class="task">
   <div class="scroll"><table class="t">
     <tr><th>f(x)</th><th>Vermutung F(x)</th><th>Probe: F′(x) = ?</th></tr>
     <tr><td>2</td><td><input data-save="t5a1" aria-label="F zu 2"></td><td><input data-save="t5b1" aria-label="Probe 1"></td></tr>
+    <tr><td>x</td><td><input data-save="t5a5" aria-label="F zu x"></td><td><input data-save="t5b5" aria-label="Probe zu x"></td></tr>
     <tr><td>0,3·x²</td><td><input data-save="t5a2" aria-label="F zu 0,3x²"></td><td><input data-save="t5b2" aria-label="Probe 2"></td></tr>
+    <tr><td>4x³</td><td><input data-save="t5a6" aria-label="F zu 4x³"></td><td><input data-save="t5b6" aria-label="Probe zu 4x³"></td></tr>
     <tr><td>★ sin(x)</td><td><input data-save="t5a3" aria-label="F zu sin"></td><td><input data-save="t5b3" aria-label="Probe 3"></td></tr>
     <tr><td>★ 1/x (x &gt; 0)</td><td><input data-save="t5a4" aria-label="F zu 1/x"></td><td><input data-save="t5b4" aria-label="Probe 4"></td></tr>
   </table></div>
-  <div class="sol teacher"><b class="l">Lösung</b>2x + c · 0,1x³ + c · −cos(x) + c · ln(x) + c. Probe jeweils: 2 · 0,3x² · sin(x) · 1/x.</div>
+  <div class="sol teacher"><b class="l">Lösung</b>Stammfunktionen (jeweils + c): 2 → 2x; x → x²/2; 0,3x² → 0,1x³; 4x³ → x⁴; sin(x) → −cos(x); 1/x → ln(x). Probe durch Ableiten: (2x)′ = 2; (x²/2)′ = x; (0,1x³)′ = 0,3x²; (x⁴)′ = 4x³; (−cos(x))′ = sin(x); (ln(x))′ = 1/x.</div>
   <div class="q"><b>b)</b><span>Formuliere aus deinen Ergebnissen eine Regel: Welche Stammfunktion hat f(x) = xⁿ? Warum geht das bei n = −1 nicht?</span></div>
   <textarea data-save="a5b" aria-label="Antwort Aufgabe 5 b"></textarea>
   <div class="sol teacher"><b class="l">Lösung</b>F(x) = xⁿ⁺¹/(n + 1) + c. Für n = −1 stünde im Nenner 0; dort braucht man ln(x) (siehe Tabelle).</div>
@@ -406,7 +411,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 <!-- ============ PHASE 3 ============ -->
 <section id="phase3">
 <h2>Phase 3 · Beides verbinden</h2>
-<p>Du kennst jetzt zwei Wege: den Flächeninhalt als Grenzwert von Rechtecksummen und die Stammfunktion als Umkehrung des Ableitens. Hängt beides zusammen? Dazu lässt du die rechte Grenze wandern: A(x) ist der Flächeninhalt von der festen linken Grenze bis zur Stelle x. Ist f eine Änderungsrate, dann ist A(x) der <b>Bestand</b>, der seit dem Start hinzugekommen ist, im Auto-Beispiel der bis zum Zeitpunkt x zurückgelegte Weg.</p>
+<p>Du kennst jetzt zwei Wege: den Flächeninhalt als Grenzwert von Rechtecksummen und die Stammfunktion als Umkehrung des Ableitens. Hängt beides zusammen? Dazu lässt du die rechte Grenze wandern: A(x) ist die Flächenbilanz von der festen linken Grenze bis zur Stelle x (für f ≥ 0 einfach der Flächeninhalt; Stücke unter der x-Achse zählen negativ). Ist f eine Änderungsrate, dann ist A(x) der <b>Bestand</b>, der seit dem Start hinzugekommen ist: beim Gefäß die zugeflossene Wassermenge, im Auto-Beispiel der bis zum Zeitpunkt x zurückgelegte Weg.</p>
 
 <div class="applet" id="ap3">
   <div class="ttl">Werkzeug · Integralfunktion und Hauptsatz in vier Schritten</div>
@@ -423,7 +428,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
   </div>
 
   <div id="st1" class="hs">
-    <p style="font-size:.95rem"><b>Schritt 1 von 4: Die Fläche bis zur Stelle x sammeln.</b> Die linke Grenze a bleibt fest, die rechte Grenze x wandert. A(x) ist der Flächeninhalt von a bis x, kurz A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt. Unten entsteht die Spur von A.</p>
+    <p style="font-size:.95rem"><b>Schritt 1 von 4: Die Fläche bis zur Stelle x sammeln.</b> Die linke Grenze a bleibt fest, die rechte Grenze x wandert. A(x) ist die Flächenbilanz von a bis x (für f ≥ 0 einfach der Flächeninhalt), kurz A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt. Hier ist t nur der Name der Variablen, über die summiert wird, weil x schon als Obergrenze vergeben ist. Unten entsteht die Spur von A.</p>
     <div class="controls"><div><label class="l" for="x3">Obere Grenze x = <span class="val" id="x3v"></span></label><input type="range" id="x3" min="0" max="1" step="0.001" value="0.5"></div></div>
     <canvas id="c3" width="1600" height="1000" role="img" aria-label="Oben die Funktion f mit der Fläche von a bis x, unten die Integralfunktion A als Spur"></canvas>
     <div class="read">
@@ -536,7 +541,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
   <div class="q"><b>b)</b><span>Stelle eine Vermutung zum Zusammenhang zwischen A und z auf. Eine Stammfunktion von z ist F(x) = x³/30. Bestimme die Konstante c so, dass A(x) = F(x) + c gilt.</span></div>
   <textarea data-save="a7b" aria-label="Antwort Aufgabe 7 b"></textarea>
   <details class="tip"><summary>Tipp</summary><p>Setze x = −3 in A(x) = F(x) + c ein. Was muss A(−3) sein, wenn der Tank bei t = −3 leer ist? Löse die Gleichung nach c auf.</p></details>
-  <div class="sol teacher"><b class="l">Lösung</b>A ist eine Stammfunktion von f. Aus A(−3) = 0 folgt −27/30 + c = 0, also c = 0,9 und A(x) = x³/30 + 0,9. Probe: A(3) = 1,8 = ∫<sub>−3</sub><sup>3</sup> 0,1x² dx.</div>
+  <div class="sol teacher"><b class="l">Lösung</b>A ist eine Stammfunktion von z. Aus A(−3) = 0 folgt −27/30 + c = 0, also c = 0,9 und A(x) = x³/30 + 0,9. Probe: A(3) = 1,8 = ∫<sub>−3</sub><sup>3</sup> 0,1x² dx.</div>
   <div class="q"><b>c)</b><span>Deute im Sachzusammenhang: Was bedeutet A(3) = 1,8? Was bedeutet c, und warum hängt es vom Startzeitpunkt ab?</span></div>
   <textarea data-save="a7c" aria-label="Antwort Aufgabe 7 c"></textarea>
   <div class="sol teacher"><b class="l">Lösung</b>Bis t = 3 sind 1,8 m³ Wasser zugeflossen. Die Konstante c legt den Anfangsbestand fest: Weil der Tank bei t = −3 leer ist, wird c so gewählt, dass A(−3) = 0 gilt. Bei anderem Startzeitpunkt oder Anfangsbestand verschiebt sich die Kurve um eine Konstante.</div>
@@ -626,12 +631,12 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 
 <h3>Didaktischer Kommentar</h3>
 <ul class="l">
- <li><b>Zugang:</b> Fläche und Bestand werden durchgängig verknüpft: Gefäß (Aufgabe 0, Rekonstruktion zuerst), Tacho-Einstieg (Weg), Wassertank (Aufgabe 2), Auto (Aufgabe 6), Regenwassertank (Aufgabe 7). A(x) wird als Bestandsfunktion gedeutet, A′ = f als Änderungsrate des Bestands. Das begründet den Hauptsatz inhaltlich.</li>
+ <li><b>Zugang:</b> Fläche und Bestand werden durchgehend verknüpft. Leitkontext ist Wasser: Gefäß (Aufgabe 0, Rekonstruktion zuerst), Wassertank (Aufgabe 2), Regenwassertank (Aufgabe 7), Tank mit Abfluss (Aufgabe 8 b). Das Auto (Aufgabe 1 und 6) ist ein bewusster Transfer auf einen anderen Bestand. A(x) wird als Bestandsfunktion gedeutet, A′ = f als Änderungsrate des Bestands. Das begründet den Hauptsatz inhaltlich.</li>
  <li><b>Erst linear, dann gekrümmt:</b> Bei v(t) = 0,5t + 2 ist der exakte Wert bekannt und prüft die Einschließung.</li>
  <li><b>Nur wachsende Funktionen:</b> Unter- und Obersumme sind ohne Fallunterscheidung definiert. Bei fallenden Funktionen vertauschen sich die Randwerte.</li>
  <li><b>Stammfunktion nach dem Integralbegriff:</b> Rückwärts-Ableiten mit Richtungsfeld; die Konstante c wird erlebt, nicht behauptet.</li>
  <li><b>Hauptsatz aus Beobachtung und Begründung:</b> Aufgabe 6 (exakt, linear) und 7 a bis c (experimentell, Parabel) tragen die Vermutung A′ = f. Aufgabe 7 d liefert das Streifenargument ΔA ≈ z(x)·h und damit die Begründung für jede stetige Funktion. Aufgabe 8 zeigt den Gewinn gegenüber Phase 1. Die SuS formulieren den Hauptsatz vor Merke 3 selbst.</li>
- <li><b>Phase 2 motiviert:</b> Der Kasten „Warum rückwärts ableiten?“ knüpft an v = s′ im Auto-Beispiel an. Das Integralzeichen wird in Merke 1 als gestrecktes S und dx als Streifenbreite erklärt. Merke 1 steht vor dem Zusatz Aufgabe 3.</li>
+ <li><b>Phase 2 motiviert:</b> Der Kasten „Warum rückwärts ableiten?“ knüpft an F′ = f beim Gefäß an (Aufgabe 0), dazu v = s′ beim Auto. Das Integralzeichen wird in Merke 1 als gestrecktes S und dx als Streifenbreite erklärt. Merke 1 steht vor dem Zusatz Aufgabe 3.</li>
  <li><b>Technik:</b> Das Werkzeug verbirgt den Grenzwert, bis die Schätzung steht. Aufgabe 7 a verlangt eine Vorhersage vor dem Experiment.</li>
 </ul>
 <h4>Typische Fehlvorstellungen</h4>
@@ -644,7 +649,7 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
 </ul>
 
 <h2>Fachdidaktische Einordnung</h2>
-<p class="teacher"><i>Stand 27.11.2026: Überarbeitet nach Rückmeldungen eines Schülers, eines Fachberaters und einer fachdidaktischen Prüfung. Eingearbeitet: Aufgabe 0 (Gefäß, Rekonstruktion zuerst), Reihenfolge von Vorhersage und Werkzeug in Phase 3, Bilanz-Aufgabe (8 b, Pflicht), negative Rate im Hauptsatz (Aufgabe 7 f), Selbsttests, Wortspeicher mit Ablenkern, einklappbare Begründungen, Verteilung auf zwei Doppelstunden. Die Lösungen bleiben bewusst im Quelltext. Offen: Abgleich mit der aktuellen Fassung des Kerncurriculums.</i></p>
+<p class="teacher"><i>Stand 3.12.2026: Überarbeitet nach Rückmeldungen eines Schülers, eines Fachberaters und zweier fachdidaktischer Prüfungen (27.11. und 3.12.2026). Eingearbeitet: Aufgabe 0 (Gefäß, Rekonstruktion zuerst), Reihenfolge von Vorhersage und Werkzeug in Phase 3, Bilanz-Aufgabe (8 b, Pflicht), negative Rate im Hauptsatz (Aufgabe 7 f), Selbsttests, Wortspeicher mit Ablenkern, einklappbare Begründungen, Verteilung auf zwei Doppelstunden. Die Lösungen bleiben bewusst im Quelltext. Offen: Abgleich mit der aktuellen Fassung des Kerncurriculums.</i></p>
 <h4>Was der aktuellen Diskussion entspricht</h4>
 <ul class="l">
  <li><b>Grundvorstellungen als Leitlinie.</b> Der Entwurf verknüpft die Flächenvorstellung mit der Rekonstruktion von Beständen (Tacho-Einstieg). Das entspricht der Grundvorstellungsorientierung (u. a. Greefrath, Oldenburg, Siller, Ulm &amp; Weigand 2016; Danckwerts &amp; Vogel 2006).</li>
@@ -653,21 +658,27 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
  <li><b>Technologie mit Sinn.</b> Der Schieberegler macht den Grenzprozess erfahrbar, den man von Hand nicht abbilden kann. Das ist der typische Mehrwert dynamischer Werkzeuge.</li>
  <li><b>Vermutung, Probe, Begründung.</b> Aufgaben 4 bis 7 verlangen Vermuten und Prüfen; das stützt die prozessbezogenen Kompetenzen Argumentieren und Kommunizieren.</li>
 </ul>
-<h4>Wo das Vorgehen von der aktuellen Diskussion abweicht oder verbessert werden sollte</h4>
+<h4>Was nach den Prüfungen umgesetzt ist</h4>
 <ul class="l">
- <li><b>Flächenvorstellung dominiert (in der App umgesetzt: Aufgaben 2, 6, 7, 8, 9 sowie Merke 1 und 3 tragen jetzt Kontext und Deutungsfragen).</b> Nach dem Einstieg werden Aufgaben 2 bis 8 kontextfrei und rein geometrisch bearbeitet. In der aktuellen Diskussion gilt das Integral als „Bestand aus Änderungsrate“ (Kirsch 1976; Hahn &amp; Prediger 2008) als tragfähiger Zugang, weil er den Hauptsatz inhaltlich begründet: A(x) ist der Bestand, f die Änderungsrate. Empfehlung: Aufgabe 2 und 7 in einem Kontext (Zufluss in l/min, Verbrauch in kW) führen und A(x) ausdrücklich als Bestandsfunktion deuten. In der App ist die Bestandsdeutung in Phase 3 ergänzt.</li>
- <li><b>Hauptsatz in derselben Doppelstunde (umgesetzt: eigene Doppelstunde).</b> Der Hauptsatz ist die zentrale Idee der Analysis und wird hier aus zwei Beispielen vermutet; Aufgabe 7 d ergänzt das Streifenargument als Begründung. Das ist als <i>Ausblick</i> vertretbar, als <i>Erarbeitung</i> in 25 Minuten zu knapp; das Risiko ist ein Rezept ohne Verständnis (Danckwerts &amp; Vogel). Empfehlung: Stunde als Überblick und Vermutung kennzeichnen, die Begründung (A′ = f über den Differenzenquotienten) und die Anwendung in einer eigenen Folgestunde.</li>
- <li><b>Umfang und kognitive Last (umgesetzt: Verteilung auf zwei Doppelstunden).</b> Neun Aufgaben, drei Merkkästen und drei Werkzeuge in 90 Minuten sind sehr dicht. Empfehlung: Aufgabe 3 und 9 streichen oder auslagern, Aufgabe 5 auf zwei Zeilen kürzen.</li>
- <li><b>Merke 1 überzieht die Evidenz.</b> Der Satz gilt für stetige Funktionen, beobachtet wurde er an wachsenden. In der App steht ein Hinweis; im Arbeitsblatt sollte ebenfalls die Beschränkung genannt werden.</li>
- <li><b>Vorhersage vor dem Experiment.</b> Nach dem Predict-Observe-Explain-Muster sollen die SuS vor dem Schieberegler eine Vorhersage notieren. Das ist in Aufgabe 7 a eingebaut, in Aufgabe 2 durch den verborgenen Grenzwert. Im Papierarbeitsblatt fehlt das noch.</li>
- <li><b>Applet zeigt zu viel.</b> In der ersten Fassung war der Grenzwert sofort sichtbar und entwertete die Schätzaufgabe. In der App ist er verborgen, bis die SuS ihn einblenden.</li>
- <li><b>Begriff „unbestimmtes Integral“.</b> Er ist in Merke 2 enthalten, wird aber in der Fachdiskussion kritisch gesehen (Verwechslung mit dem bestimmten Integral als Zahl). Alternativ: „Menge aller Stammfunktionen“ und den Begriff später nachziehen.</li>
- <li><b>Voraussetzungen prüfen.</b> Aufgabe 5 verlangt ln(x) als Stammfunktion von 1/x. Das setzt voraus, dass die Ableitung von ln bekannt ist. Andernfalls Zeile streichen oder als Hinweis geben.</li>
- <li><b>Vorzeichen und orientierter Flächeninhalt (umgesetzt).</b> Negative Raten kommen durchgehend vor: App Phase 0 (Auftrag 4), Phase 1 („Zu- und Abfluss“), Phase 3 (Beispiel f(x) = x − 1) und Aufgabe 8 b (Pflicht). So verfestigt sich „Integral = Fläche“ nicht.</li>
- <li><b>Notation (umgesetzt).</b> Die Schreibweise A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt mit eigener Integrationsvariable steht in Phase 3 und in Merke 3; der Begriff heißt durchgehend <i>Integralfunktion</i>.</li>
+ <li><b>Bestand aus Änderungsrate als Leitidee.</b> Das Integral wird durchgehend auch als rekonstruierter Bestand gedeutet (Kirsch; Hahn &amp; Prediger 2008): Gefäß in Aufgabe 0, Kontext und Deutungsfragen in den Aufgaben 2, 6, 7, 8, 9 sowie in Merke 1 und 3. Leitkontext ist Wasser; das Auto in Aufgabe 1 ist als Transfer gekennzeichnet, und Phase 2 knüpft an F′ = f beim Gefäß an.</li>
+ <li><b>Hauptsatz mit Zeit.</b> Der Hauptsatz hat eine eigene Doppelstunde (Phase 3, etwa 40 Minuten): Vermutung aus Aufgabe 6 und 7, Begründung über das Streifenargument in 7 d, Anwendung in Aufgabe 8.</li>
+ <li><b>Umfang.</b> Verteilung auf zwei Doppelstunden; Aufgaben 3, 4 c und 7 e sind als ★ Zusatz markiert. Das Arbeitsblatt darf bei Bedarf gestreckt werden.</li>
+ <li><b>Evidenz und Reichweite.</b> Merke 1 nennt, dass nur wachsende Funktionen beobachtet wurden und der Satz für alle stetigen Funktionen gilt.</li>
+ <li><b>Vorhersage vor dem Experiment.</b> Füllmenge in der App zuerst verdeckt, Schätzung vor dem Grenzwert (App Phase 0 und 1, Aufgabe 2 c), Vorhersage in Aufgabe 7 a, Vier-Schritte-Werkzeug erst nach Aufgabe 7 b.</li>
+ <li><b>Orientierter Flächeninhalt.</b> Negative Raten in App Phase 0 (Auftrag 4), Phase 1 („Zu- und Abfluss“), Phase 3 (f(x) = x − 1), Aufgabe 0 c, 7 f und 8 b (Pflicht). A(x) heißt durchgehend Flächenbilanz.</li>
+ <li><b>Knickstellen.</b> Bei der Pumpe mit Pause zeigt die App an den Umschaltstellen keine Tangente und erklärt, dass F′ = f dort nicht gilt. Das bereitet die Voraussetzung „f stetig“ im Hauptsatz vor.</li>
+ <li><b>Rückmeldung.</b> Alle App-Phasen haben Aufträge mit sofortiger Rückmeldung zu typischen Fehlern; die ausführliche Antwort lässt sich erst nach einem eigenen Versuch öffnen. Die Lückentexte melden Richtig/Falsch auch in Worten.</li>
+ <li><b>Notation.</b> A(x) = ∫<sub>a</sub><sup>x</sup> f(t) dt mit eigener Integrationsvariable und dem Hinweis, dass t hier nur ein Variablenname ist; Begriff durchgehend <i>Integralfunktion</i>.</li>
+ <li><b>Potenzregel.</b> Aufgabe 5 hat vier Pflichtzeilen (2, x, 0,3x², 4x³), damit die Regel für xⁿ aus einem erkennbaren Muster entsteht.</li>
+</ul>
+<h4>Noch offen</h4>
+<ul class="l">
+ <li><b>Begriff „unbestimmtes Integral“.</b> Er steht in Merke 2 und wird in der Fachdiskussion kritisch gesehen (Verwechslung mit dem bestimmten Integral als Zahl). Alternative: zunächst nur „Menge aller Stammfunktionen“ und den Begriff später nachziehen.</li>
+ <li><b>Voraussetzungen.</b> sin(x) und 1/x in Aufgabe 5 setzen die Ableitungen von cos und ln voraus; sie sind deshalb ★ Herausforderung, in App und Arbeitsblatt gleich gekennzeichnet.</li>
+ <li><b>Kerncurriculum.</b> Abgleich mit der aktuellen Fassung des KC Niedersachsen steht aus.</li>
 </ul>
 <h4>Gesamturteil</h4>
-<p>Das Vorgehen ist fachdidaktisch tragfähig und im Kern zeitgemäß: Grundvorstellungen, Handlungsorientierung, sinnvolle Technologie, Vermutung und Begründung. Es bleibt zu stark bei der Flächenvorstellung und überlädt die Doppelstunde. Mit Bestandskontext, Vorhersage vor dem Experiment und einer Entzerrung des Hauptsatzes entspricht es der heutigen Diskussion.</p>
+<p>Das Vorgehen ist fachdidaktisch tragfähig und zeitgemäß: Grundvorstellungen (Fläche und Bestand), Handlungsorientierung, sinnvolle Technologie, Vorhersage, Vermutung und Begründung. Der Hauptsatz wird in einer eigenen Doppelstunde inhaltlich begründet, negative Raten verhindern die Verengung auf „Integral = Fläche“.</p>
 <p style="font-size:.88rem;color:var(--muted)">Literaturangaben aus dem Gedächtnis zusammengestellt, bitte vor der Verwendung prüfen. Die Zuordnung zum Kerncurriculum Niedersachsen ist gegen die aktuelle Fassung abzugleichen.</p>
 <p style="font-size:.88rem;color:var(--muted)">Grundstruktur nach H. Heugl, G. Aumayr, CAS-Projekt T3 Österreich: Integralrechnung 1, Einstieg, 2018; für Jahrgang 12 neu gefasst.</p>
 </section>
@@ -680,23 +691,17 @@ input[type=range]{height:32px}input[type=range]::-webkit-slider-thumb{width:28px
   </div>
   <form id="gate" autocomplete="off"><label class="f" for="code">Code</label><input type="text" id="code" autocomplete="off"><button class="btn" type="submit">Öffnen</button></form>
   <p style="max-width:calc(70ch + 76px)">Hinweis: Die Lehrkraft-Ansicht ist nur durch einen Code verdeckt. Wer den Quelltext der Seite liest, kann die Lösungen trotzdem finden.</p>
-  <p class="stand" style="margin:18px 0 0;font:.8rem var(--sans);color:var(--muted)">Version: 27.11.2026, 14:30 Uhr</p>
+  <p class="stand" style="margin:18px 0 0;font:.8rem var(--sans);color:var(--muted)">Version: 03.12.2026, 19:30 Uhr</p>
 </footer>
 </div>
 
+<script src="shared/zeichnen.js"></script>
 <script>
 (function(){
+const {de,ex,eq,ap,num,css,FONT,niceStep,setup,frame,curve,shade,sshade,tag,vline,hline,dot,rangeOf,simp}=window.IZ;
 /* ---------- Lehrkraft-Code: SHA-256 des Codes. Neuen Code setzen: Hash von neuem Text hier eintragen. ---------- */
 const TEACH_HASH='71a8a2d12dc6aa9106818fefeba52f73f736aac601e89f2c8c9343921d622ce8';
 const $=id=>document.getElementById(id);
-const de=(v,d=3)=>{const t=v.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:d});return t==='-0'?'0':t.replace(/^-/,'−');};
-/* ex: ist v auf d Nachkommastellen exakt? eq: Gleichheitszeichen oder ≈; ap: Zahl mit ≈ davor, wenn gerundet */
-const ex=(v,d)=>Math.abs(v-Math.round(v*10**d)/10**d)<1e-9*Math.max(1,Math.abs(v));
-const eq=(v,d)=>ex(v,d)?' = ':' ≈ ';
-const ap=(v,d)=>(ex(v,d)?'':'≈ ')+de(v,d);
-function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;}
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const FONT='"Source Sans 3",system-ui,sans-serif';
 const store={get(k){try{return localStorage.getItem('ia12:'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('ia12:'+k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 /* ---------- Eingaben speichern ---------- */
@@ -704,7 +709,7 @@ document.querySelectorAll('[data-save]').forEach(el=>{
   const v=store.get(el.dataset.save);if(v!==null)el.value=v;
   el.addEventListener('input',()=>store.set(el.dataset.save,el.value));});
 /* ---------- Zahlenwerte prüfen (Aufgabe 0) ---------- */
-const numv=s=>{const t=String(s).trim().replace(/\s/g,'').replace(/−/g,'-').replace(',','.');return t===''||isNaN(+t)?NaN:+t;};
+const numv=num;
 document.querySelectorAll('[data-numcheck]').forEach(btn=>{const wrap=btn.closest('[data-num]'),p=btn.parentElement,fb=p.nextElementSibling;
   const tab=p.previousElementSibling,ins=[...tab.querySelectorAll('input[data-ans]')];
   btn.addEventListener('click',()=>{const msgs=[];let ok=0,any=0;ins.forEach(i=>{i.classList.remove('right','wrong');const v=numv(i.value);if(isNaN(v))return;any++;
@@ -715,15 +720,18 @@ document.querySelectorAll('[data-numcheck]').forEach(btn=>{const wrap=btn.closes
 /* ---------- Lücken prüfen ---------- */
 document.querySelectorAll('[data-merke]').forEach(m=>{
   const btn=m.querySelector('[data-check]');if(!btn)return;
-  btn.addEventListener('click',()=>{m.querySelectorAll('input.blank').forEach(i=>{
+  const st=document.createElement('span');st.className='blankfb';st.setAttribute('role','status');btn.after(st);
+  btn.addEventListener('click',()=>{const bl=[...m.querySelectorAll('input.blank')],msg=[];let ok=0;bl.forEach((i,k)=>{
     const a=i.dataset.ans.split('|'),v=i.value.trim().toLowerCase();
-    i.classList.remove('right','wrong');if(!v)return;i.classList.add(a.includes(v)?'right':'wrong');});});});
+    i.classList.remove('right','wrong');i.removeAttribute('aria-invalid');if(!v){msg.push('Lücke '+(k+1)+': leer');return;}
+    const r=a.includes(v);i.classList.add(r?'right':'wrong');i.setAttribute('aria-invalid',r?'false':'true');if(r)ok++;else msg.push('Lücke '+(k+1)+': ✗ noch nicht');});
+    st.textContent=ok===bl.length?'✓ Alle '+bl.length+' Lücken richtig.':ok+' von '+bl.length+' Lücken richtig. '+msg.join(' · ');});});
 /* ---------- Zurücksetzen ---------- */
 $('reset').addEventListener('click',()=>{
   if(!$('reset').dataset.sure){$('reset').dataset.sure=1;$('reset').textContent='Wirklich alles löschen? Nochmal klicken';setTimeout(()=>{delete $('reset').dataset.sure;$('reset').textContent='Meine Eingaben löschen'},4000);return;}
   try{Object.keys(localStorage).filter(k=>k.startsWith('ia12:')).forEach(k=>localStorage.removeItem(k));}catch(e){}
   document.querySelectorAll('[data-save]').forEach(el=>el.value='');
-  document.querySelectorAll('input.blank').forEach(i=>i.classList.remove('right','wrong'));
+  document.querySelectorAll('input.blank').forEach(i=>{i.classList.remove('right','wrong');i.removeAttribute('aria-invalid');});document.querySelectorAll('.blankfb').forEach(s=>s.textContent='');
   delete $('reset').dataset.sure;$('reset').textContent='Meine Eingaben löschen';$('fb').textContent='Eingaben gelöscht.';setTimeout(()=>$('fb').textContent='',3000);});
 /* ---------- Lehrkraft-Ansicht ---------- */
 function teach(on){document.body.classList.toggle('teach',on);$('navT').style.display=on?'':'none';$('tbtn').textContent=on?'Lehrkraft-Ansicht beenden':'Lehrkraft-Ansicht';store.set('teach',on?'1':'0');}
@@ -734,25 +742,6 @@ $('gate').addEventListener('submit',async e=>{e.preventDefault();let ok=false;tr
 /* Kein Merken der Lehrkraft-Ansicht über Neuladen: bewusst, damit sie nicht auf Schülergeräten offen bleibt. */
 
 /* ---------- Zeichenhilfen ---------- */
-function setup(cv){const r=cv.getBoundingClientRect();const k=Math.max(1,window.devicePixelRatio||1);const w=Math.round(r.width||800);
-  const ratio=cv.dataset.ratio||(cv.height/cv.width);cv.dataset.ratio=ratio;const H=Math.round(w*ratio);cv.width=w*k;cv.height=H*k;cv.style.height=H+'px';const g=cv.getContext('2d');g.setTransform(k,0,0,k,0,0);return{g,w,h:H};}
-function frame(g,box,xr,yr,o={}){
-  const sx=x=>box.l+(x-xr[0])/(xr[1]-xr[0])*(box.w), sy=y=>box.t+box.h-(y-yr[0])/(yr[1]-yr[0])*box.h;
-  g.save();g.font='12px '+FONT;g.fillStyle=css('--muted');g.strokeStyle=css('--grid');g.lineWidth=1;
-  const tx=o.tx||1,ty=o.ty||1,dc=o.dec||2;
-  g.beginPath();for(let x=Math.ceil(xr[0]/tx)*tx;x<=xr[1]+1e-9;x+=tx){g.moveTo(sx(x),box.t);g.lineTo(sx(x),box.t+box.h);}
-  for(let y=Math.ceil(yr[0]/ty)*ty;y<=yr[1]+1e-9;y+=ty){g.moveTo(box.l,sy(y));g.lineTo(box.l+box.w,sy(y));}g.stroke();
-  g.strokeStyle=css('--muted');g.lineWidth=1.3;g.beginPath();
-  if(yr[0]<=0&&yr[1]>=0){g.moveTo(box.l,sy(0));g.lineTo(box.l+box.w,sy(0));}
-  if(xr[0]<=0&&xr[1]>=0){g.moveTo(sx(0),box.t);g.lineTo(sx(0),box.t+box.h);}g.stroke();
-  g.textAlign='center';g.textBaseline='top';const ay=Math.min(Math.max(sy(0),box.t),box.t+box.h);
-  for(let x=Math.ceil(xr[0]/tx)*tx;x<=xr[1]+1e-9;x+=tx){if(Math.abs(x)<1e-9&&xr[0]<0)continue;g.fillText(de(Math.round(x*10**dc)/10**dc,dc),sx(x),Math.min(ay+4,box.t+box.h+4));}
-  g.textAlign='right';g.textBaseline='middle';
-  for(let y=Math.ceil(yr[0]/ty)*ty;y<=yr[1]+1e-9;y+=ty){if(Math.abs(y)<1e-9&&yr[0]<0)continue;g.fillText(de(Math.round(y*10**dc)/10**dc,dc),box.l-6,sy(y));}
-  g.restore();return{sx,sy};}
-function curve(g,sx,sy,f,a,b,col,lw,xr,yr){g.save();g.beginPath();g.rect(sx(xr[0]),sy(yr[1]),sx(xr[1])-sx(xr[0]),sy(yr[0])-sy(yr[1]));g.clip();
-  g.strokeStyle=col;g.lineWidth=lw;g.beginPath();let first=true;const N=400;
-  for(let i=0;i<=N;i++){const x=a+(b-a)*i/N,y=f(x);if(!isFinite(y)){first=true;continue;}if(first){g.moveTo(sx(x),sy(y));first=false}else g.lineTo(sx(x),sy(y));}g.stroke();g.restore();}
 
 /* ---------- Werkzeug 1: Rechtecksummen ---------- */
 const F1=[
@@ -787,9 +776,9 @@ const F2=[
  {t:'f(x) = 2x − 2',f:x=>2*x-2,F:x=>x*x-2*x,ft:'F(x) = x² − 2x + c',xr:[-3,5],yr:[-4,6],x0:-1},
  {t:'f(x) = 2',f:x=>2,F:x=>2*x,ft:'F(x) = 2x + c',xr:[-3,5],yr:[-5,7],x0:-2},
  {t:'f(x) = 0,3·x²',f:x=>.3*x*x,F:x=>.1*x**3,ft:'F(x) = 0,1·x³ + c',xr:[-4,4],yr:[-5,5],x0:-3},
- {t:'f(x) = sin(x)',f:x=>Math.sin(x),F:x=>-Math.cos(x),ft:'F(x) = −cos(x) + c',xr:[-6.4,6.4],yr:[-4.5,4.5],x0:-6},
- {t:'f(x) = 1/x  (x > 0)',f:x=>1/x,F:x=>Math.log(x),ft:'F(x) = ln(x) + c',xr:[-.4,6],yr:[-3.2,3.2],pos:true,x0:.5}];
-const f2=$('f2'),c2=$('c2');F2.forEach((o,i)=>f2.add(new Option(o.t,i)));f2.value=0;
+ {t:'f(x) = sin(x)',lab:'★ f(x) = sin(x) (Herausforderung)',f:x=>Math.sin(x),F:x=>-Math.cos(x),ft:'F(x) = −cos(x) + c',xr:[-6.4,6.4],yr:[-4.5,4.5],x0:-6},
+ {t:'f(x) = 1/x  (x > 0)',lab:'★ f(x) = 1/x, x > 0 (Herausforderung)',f:x=>1/x,F:x=>Math.log(x),ft:'F(x) = ln(x) + c',xr:[-.4,6],yr:[-3.2,3.2],pos:true,x0:.5}];
+const f2=$('f2'),c2=$('c2');F2.forEach((o,i)=>f2.add(new Option(o.lab||o.t,i)));f2.value=0;
 let bk=0;
 const bld=document.getElementById('bld'),bh=document.getElementById('bh');
 function draw2(){
@@ -862,22 +851,12 @@ const F3=[
  {t:'Zufluss z(t) = 0,2·t² + 1, Start bei 0',f:x=>.2*x*x+1,a:0,b:6,F:x=>x**3/15+x+3,Ft:'x³/15 + x + 3',ym:9,Am:24},
  {t:'Zu- und Abfluss: f(x) = x − 1, Start bei 0',f:x=>x-1,a:0,b:4,F:x=>x*x/2-x+1,Ft:'x²/2 − x + 1',ym:3.5,yn:-1.5,Am:4.5,An:-1}];
 const Y1=o=>[o.yn||0,o.ym],Y2=o=>[o.An||0,o.Am];
-/* Fläche mit Vorzeichen: über der Achse blau, unter der Achse rot */
-function sshade(g,sx,sy,f,u,v,col,al){shade(g,sx,sy,x=>Math.max(0,f(x)),u,v,col,al);shade(g,sx,sy,x=>Math.min(0,f(x)),u,v,css('--over'),al);}
 const f3=$('f3');F3.forEach((o,i)=>f3.add(new Option(o.t,i)));f3.value=0;
 function area(o,x){const n=800,w=(x-o.a)/n;let s=0;for(let i=0;i<n;i++){s+=(o.f(o.a+i*w)+o.f(o.a+(i+1)*w))/2;}return s*w;}
-/* Fläche zwischen Graph und x-Achse von u bis v, Simpson-Regel (für Polynome bis Grad 3 exakt) */
-function simp(f,u,v){if(v<=u)return 0;const n=200,w=(v-u)/n;let s=f(u)+f(v);for(let i=1;i<n;i++)s+=f(u+i*w)*(i%2?4:2);return s*w/3;}
 const Aof=(o,t)=>simp(o.f,o.a,t);
-function shade(g,sx,sy,f,u,v,col,al){const N=160;g.beginPath();g.moveTo(sx(u),sy(0));for(let i=0;i<=N;i++){const x=u+(v-u)*i/N;g.lineTo(sx(x),sy(f(x)));}g.lineTo(sx(v),sy(0));g.closePath();g.fillStyle=col;g.globalAlpha=al;g.fill();g.globalAlpha=1;}
-function tag(g,txt,x,y,col,al,bl,font){g.save();g.font=font||('600 13px '+FONT);g.textAlign=al||'left';g.textBaseline=bl||'alphabetic';g.lineJoin='round';g.lineWidth=4;g.strokeStyle=css('--card');g.strokeText(txt,x,y);g.fillStyle=col;g.fillText(txt,x,y);g.restore();}
-function vline(g,x,y0,y1,col,dash,lw){g.save();g.strokeStyle=col;g.lineWidth=lw||1.2;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x,y0);g.lineTo(x,y1);g.stroke();g.restore();}
-function hline(g,y,x0,x1,col,dash,lw){g.save();g.strokeStyle=col;g.lineWidth=lw||1.2;g.setLineDash(dash||[]);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();g.restore();}
-function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
 /* zwei übereinanderliegende Zeichenfelder */
 function twoPanels(cv,wide,narrowR,frac){const nar=cv.getBoundingClientRect().width<600;cv.dataset.ratio=nar?narrowR:wide;const{g,w,h}=setup(cv);
   const topH=Math.round((h-10-34-24)*frac);return{g,w,h,nar,b1:{l:46,t:10,w:w-62,h:topH},b2:{l:46,t:10+topH+34,w:w-62,h:h-(10+topH+34)-24}};}
-function rangeOf(fn,a,b){let lo=1e99,hi=-1e99;for(let i=0;i<=200;i++){const v=fn(a+(b-a)*i/200);lo=Math.min(lo,v);hi=Math.max(hi,v);}return[lo,hi];}
 
 
 let hs=0;
